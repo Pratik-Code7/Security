@@ -1,5 +1,6 @@
 import { useState } from "react";
 const App = () => {
+  const [shake, setshake] = useState(false);
   const [pass, setPass] = useState([]);
   const [heading, setHeading] = useState("RESTRICTED ACCESS");
   const password = "1111";
@@ -16,9 +17,20 @@ const App = () => {
     setPass((prev) => prev.slice(0, -1));
   };
   const go = () => {
-    setHeading(
-      pass.join("") === password ? "ACCESS GRANTED" : "RESTRICTED ACCESS",
-    );
+    if (pass.join("") === password) {
+      setHeading("ACCESS GRANTED");
+    } else {
+      setHeading("RESTRICTED ACCESS");
+      setshake(true);
+      setPass([]);
+      setTimeout(() => {
+        setshake(false);
+      }, 2000);
+    }
+
+    // setHeading(
+    //   pass.join("") === password ? "ACCESS GRANTED" : "RESTRICTED ACCESS",
+    // );
   };
   return (
     <div className="w-screen h-screen  justify-center items-center flex main">
@@ -31,7 +43,7 @@ const App = () => {
           <h1 className="text-white font-bold tracking-wider">{heading}</h1>
         </div>
         {/* 4 circle */}
-        <div className="flex gap-3 mb-2">
+        <div className={`flex gap-3 mb-2  ${shake ? "shake" : ""}`}>
           <div
             className={`rounded-full  h-3 w-3 ${
               pass.length > 0 ? "bg-blue-400" : "bg-gray-400"

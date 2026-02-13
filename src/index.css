@@ -23,3 +23,15 @@
   width: 100%;
   background-size: cover;
 }
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(15px);
+  }
+}
+.shake {
+  animation: shake ease-out 0.2s 2 forwards;
+}
